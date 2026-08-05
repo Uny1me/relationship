@@ -1,8 +1,0 @@
-node_modules/
-dist/
-*.log
-*.tsbuildinfo
-.DS_Store
-
-# Local runtime data (JSON file persistence). Seeded automatically on first run.
-server/data/db.json
