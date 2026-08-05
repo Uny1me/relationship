@@ -1,0 +1,285 @@
+/* Paper & Ink — landing page styles (see DESIGN_SYSTEM.md) */
+
+:root {
+  /* color */
+  --paper: #f4eee2;
+  --paper-raised: #fbf7ef;
+  --sand: #e8dcc7;
+  --taupe: #b8a78d;
+  --ink: #1f1b16;
+  --ink-soft: #4a443b;
+  --blush: #d19a8c;
+  --blush-deep: #b87264;
+  --success: #8a9a7b;
+  --error: #b3564b;
+
+  /* type */
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-script: "Dancing Script", cursive;
+  --font-hand: "Caveat", cursive;
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+
+  /* spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* shape */
+  --radius: 14px;
+  --shadow: 0 18px 40px rgba(60, 45, 30, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(1100px 640px at 50% -8%, #fbf3e7 0%, rgba(251, 243, 231, 0) 60%),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- type helpers ---------- */
+
+.serif-caps {
+  font-family: var(--font-serif);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+}
+.script {
+  font-family: var(--font-script);
+  font-weight: 600;
+}
+.hand {
+  font-family: var(--font-hand);
+  font-weight: 500;
+}
+
+/* ---------- layout / frame ---------- */
+
+.page {
+  width: min(560px, 92vw);
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-4);
+}
+
+.framed {
+  position: relative;
+  background: var(--paper-raised);
+  border-radius: 22px;
+  padding: clamp(var(--space-8), 7vw, var(--space-16));
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.wavy-frame {
+  position: absolute;
+  inset: 9px;
+  width: calc(100% - 18px);
+  height: calc(100% - 18px);
+  overflow: visible;
+  pointer-events: none;
+  color: var(--ink);
+}
+
+/* ---------- hero ---------- */
+
+.eyebrow {
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  color: var(--blush-deep);
+  margin: 0 0 var(--space-2);
+}
+
+.hero-title {
+  margin: 0 0 var(--space-6);
+  line-height: 0.92;
+}
+.hero-title .serif-caps {
+  display: block;
+  font-size: clamp(2rem, 7vw, 3rem);
+}
+.hero-title .script {
+  display: block;
+  font-size: clamp(3.4rem, 14vw, 5.6rem);
+  color: var(--blush-deep);
+  margin-top: -0.08em;
+}
+
+.hero-doodle {
+  display: block;
+  margin: 0 auto var(--space-4);
+  color: var(--ink);
+}
+
+/* ---------- gate form ---------- */
+
+.gate {
+  margin-top: var(--space-8);
+}
+.gate__label {
+  display: block;
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  color: var(--ink);
+  margin-bottom: var(--space-4);
+}
+.gate__row {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.gate__input {
+  font: inherit;
+  font-size: 1.05rem;
+  text-align: center;
+  color: var(--ink);
+  padding: 0.8rem 1rem;
+  width: min(280px, 100%);
+  border: none;
+  border-bottom: 1.5px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.gate__input::placeholder {
+  color: var(--taupe);
+  letter-spacing: 0.04em;
+}
+.gate__input:focus {
+  outline: none;
+  border-bottom-color: var(--blush-deep);
+}
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.85rem 1.7rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  text-decoration: none;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1.5px solid var(--ink);
+  transition: transform 0.08s ease, background 0.15s, border-color 0.15s;
+}
+.btn:hover {
+  background: var(--blush-deep);
+  border-color: var(--blush-deep);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+
+:where(a, button, input):focus-visible {
+  outline: 2px solid var(--blush);
+  outline-offset: 3px;
+}
+
+/* error / flag */
+.gate__error {
+  min-height: 1.4em;
+  margin-top: var(--space-4);
+  color: var(--error);
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.gate__error.is-visible {
+  opacity: 1;
+}
+.gate.is-wrong .gate__input {
+  border-bottom-color: var(--error);
+  animation: shake 0.4s ease;
+}
+
+/* ---------- success reveal ---------- */
+
+.success {
+  margin-top: var(--space-6);
+}
+.success__q {
+  font-family: var(--font-script);
+  font-weight: 600;
+  font-size: clamp(2rem, 8vw, 3rem);
+  color: var(--blush-deep);
+  margin: 0 0 var(--space-2);
+  line-height: 1.05;
+}
+.success__hint {
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* ---------- animations ---------- */
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-8px); }
+  40%, 60% { transform: translateX(8px); }
+}
+
+/* elements that animate in on load */
+.animate-in {
+  opacity: 0;
+  animation: riseIn 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* used when swapping form -> success */
+.fade-out {
+  animation: riseIn 0.35s ease forwards reverse;
+  pointer-events: none;
+}
+.is-hidden {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in {
+    opacity: 1;
+    animation: none;
+  }
+  .gate.is-wrong .gate__input {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.001ms !important;
+  }
+}

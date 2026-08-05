@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome, August</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Dancing+Script:wght@500;600;700&family=Caveat:wght@500;600&family=Jost:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="framed" aria-labelledby="welcome-title">
+        <!-- hand-drawn wavy frame -->
+        <svg class="wavy-frame" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="noise" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" />
+            </filter>
+          </defs>
+          <rect
+            x="4"
+            y="4"
+            width="292"
+            height="292"
+            rx="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.4"
+            vector-effect="non-scaling-stroke"
+            filter="url(#wobble)"
+          />
+        </svg>
+
+        <!-- little key doodle -->
+        <svg class="hero-doodle animate-in" style="--delay: 0ms" width="46" height="46" viewBox="0 0 46 46" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="8.5" stroke="currentColor" stroke-width="1.6" />
+          <circle cx="16" cy="16" r="3" stroke="currentColor" stroke-width="1.6" />
+          <path d="M22 22 L36 36" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M31 31 l4 -4 M35 35 l4 -4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+
+        <p class="eyebrow animate-in" style="--delay: 120ms">so glad you're here</p>
+
+        <h1 class="hero-title" id="welcome-title">
+          <span class="serif-caps animate-in" style="--delay: 240ms">Welcome</span>
+          <span class="script animate-in" style="--delay: 420ms">August</span>
+        </h1>
+
+        <!-- key gate -->
+        <form class="gate animate-in" style="--delay: 640ms" id="gate-form" novalidate>
+          <label class="gate__label" for="key-input">What is the key to enter?</label>
+          <div class="gate__row">
+            <input
+              class="gate__input"
+              id="key-input"
+              name="key"
+              type="text"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="type the secret key…"
+              aria-describedby="key-error"
+            />
+            <button class="btn" type="submit">Enter</button>
+          </div>
+          <p class="gate__error" id="key-error" role="alert" aria-live="assertive"></p>
+        </form>
+
+        <!-- revealed on the correct key -->
+        <div class="success is-hidden" id="success" aria-hidden="true">
+          <p class="success__q">Where would you like to go?</p>
+          <p class="success__hint">pick a place and we'll plan it together</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
