@@ -42,8 +42,8 @@
 body {
   margin: 0;
   min-height: 100vh;
-  display: grid;
-  place-items: center;
+  min-height: 100dvh; /* dynamic viewport height avoids mobile URL-bar jumpiness */
+  display: flex;
   background:
     radial-gradient(1100px 640px at 50% -8%, #fbf3e7 0%, rgba(251, 243, 231, 0) 60%),
     var(--paper);
@@ -75,7 +75,9 @@ body {
 
 .page {
   width: min(560px, 92vw);
-  margin: 0 auto;
+  /* margin:auto in a flex parent centers on both axes AND stays scroll-safe
+     when the card is taller than the viewport (no clipped/unreachable top) */
+  margin: auto;
   padding: var(--space-12) var(--space-4);
 }
 
@@ -236,11 +238,10 @@ body {
 }
 
 .options {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* always a balanced 2x2 that scales down */
   gap: var(--space-4);
-  justify-content: center;
-  flex-wrap: wrap;
-  max-width: 268px; /* wraps four options into a balanced 2x2 grid */
+  max-width: 300px;
   margin: var(--space-8) auto 0;
 }
 .option {
@@ -249,7 +250,6 @@ body {
   align-items: center;
   justify-content: center;
   gap: var(--space-3);
-  width: 118px;
   min-height: 118px;
   padding: var(--space-4) var(--space-3);
   border: 1.5px solid var(--ink);
