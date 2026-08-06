@@ -31,6 +31,21 @@ const requestForm = document.getElementById("request-form");
 const requestInput = document.getElementById("request-input");
 const requestResponse = document.getElementById("request-response");
 
+// Spotify embed for "Our song". Replace with your track or playlist:
+//   track:    https://open.spotify.com/embed/track/<ID>
+//   playlist: https://open.spotify.com/embed/playlist/<ID>
+const SONG_EMBED =
+  "https://open.spotify.com/embed/track/4uLU6hMCjMI75M1A2tKUQC?utm_source=generator";
+const player = document.getElementById("spotify-player");
+
+// Load the player only while its view is open; reset on leave so audio
+// doesn't keep playing from a hidden iframe.
+function syncPlayer(activeViewId) {
+  if (!player) return;
+  const wantSrc = activeViewId === "view-song" ? SONG_EMBED : "about:blank";
+  if (player.getAttribute("src") !== wantSrc) player.setAttribute("src", wantSrc);
+}
+
 function resetRequest() {
   requestForm.reset();
   requestResponse.textContent = "";
@@ -43,6 +58,7 @@ function showView(id, { animate = true } = {}) {
   if (!target) return;
 
   if (id === "view-request") resetRequest();
+  syncPlayer(id);
 
   views.forEach((v) => {
     if (v !== target) v.classList.add("is-hidden");

@@ -286,6 +286,69 @@ body {
   text-align: center;
 }
 
+/* ---------- "Our song" music tile (on the home view) ---------- */
+
+.music-tile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 300px;
+  margin: var(--space-4) auto 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: transform 0.12s ease, background 0.15s, border-color 0.15s, color 0.15s;
+}
+.music-tile:hover {
+  background: var(--sand);
+  border-color: var(--blush-deep);
+  transform: translateY(-2px);
+}
+.music-tile:hover .music-tile__icon {
+  color: var(--blush-deep);
+}
+.music-tile__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+.music-tile__title {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.music-tile__hint {
+  font-family: var(--font-hand);
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Our song view (player) ---------- */
+
+.player {
+  margin: var(--space-6) 0 var(--space-3);
+}
+.player iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+.player__note {
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  margin: 0 0 var(--space-8);
+}
+
 /* ---------- destination sections ---------- */
 
 .section__title {
