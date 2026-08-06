@@ -30,6 +30,8 @@ function rememberUnlocked() {
 const requestForm = document.getElementById("request-form");
 const requestInput = document.getElementById("request-input");
 const requestResponse = document.getElementById("request-response");
+const requestSubmitBtn = requestForm.querySelector('button[type="submit"]');
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/xrpzbkqv";
 
 // Spotify embed for "Our playlist". Replace with your track or playlist:
 //   track:    https://open.spotify.com/embed/track/<ID>
@@ -124,8 +126,9 @@ document.querySelectorAll("[data-view]").forEach((el) => {
   el.addEventListener("click", () => showView(el.dataset.view));
 });
 
-// "Make a request" form: "car" -> you're a thief; anything else -> acknowledged.
-requestForm.addEventListener("submit", (event) => {
+// "Make a request" form: "car" -> you're a thief (local joke);
+// anything else -> POST to Formspree so it lands in your inbox.
+requestForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const request = requestInput.value.trim();
   if (!request) return;
@@ -133,9 +136,36 @@ requestForm.addEventListener("submit", (event) => {
   if (request.toLowerCase() === "car") {
     requestResponse.textContent = "you're a thief";
     requestResponse.className = "request__response is-visible is-thief";
-  } else {
+    return;
+  }
+
+  requestSubmitBtn.disabled = true;
+  requestResponse.textContent = "sending\u2026";
+  requestResponse.className = "request__response is-visible";
+
+  try {
+    const res = await fetch(FORMSPREE_ENDPOINT, {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        request,
+        _subject: "New request from the site",
+      }),
+    });
+
+    if (!res.ok) throw new Error("Formspree rejected the submission");
+
     requestResponse.textContent = "request received — I'll see what I can do \u2726";
     requestResponse.className = "request__response is-visible is-ok";
+    requestForm.reset();
+  } catch {
+    requestResponse.textContent = "couldn't send — try again in a moment";
+    requestResponse.className = "request__response is-visible is-thief";
+  } finally {
+    requestSubmitBtn.disabled = false;
   }
 });
 
