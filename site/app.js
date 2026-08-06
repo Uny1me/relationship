@@ -27,10 +27,22 @@ function rememberUnlocked() {
   }
 }
 
+const requestForm = document.getElementById("request-form");
+const requestInput = document.getElementById("request-input");
+const requestResponse = document.getElementById("request-response");
+
+function resetRequest() {
+  requestForm.reset();
+  requestResponse.textContent = "";
+  requestResponse.className = "request__response";
+}
+
 // Show one view, hide the rest, and replay its rise-in animation.
 function showView(id, { animate = true } = {}) {
   const target = document.getElementById(id);
   if (!target) return;
+
+  if (id === "view-request") resetRequest();
 
   views.forEach((v) => {
     if (v !== target) v.classList.add("is-hidden");
@@ -94,6 +106,21 @@ input.addEventListener("input", () => {
 // wire up destination + back buttons (any element with data-view)
 document.querySelectorAll("[data-view]").forEach((el) => {
   el.addEventListener("click", () => showView(el.dataset.view));
+});
+
+// "Make a request" form: "car" -> you're a thief; anything else -> acknowledged.
+requestForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const request = requestInput.value.trim();
+  if (!request) return;
+
+  if (request.toLowerCase() === "car") {
+    requestResponse.textContent = "you're a thief";
+    requestResponse.className = "request__response is-visible is-thief";
+  } else {
+    requestResponse.textContent = "request received — I'll see what I can do \u2726";
+    requestResponse.className = "request__response is-visible is-ok";
+  }
 });
 
 // if already unlocked this session, land on the destinations (no gate, no animation)

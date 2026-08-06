@@ -240,7 +240,8 @@ body {
   gap: var(--space-4);
   justify-content: center;
   flex-wrap: wrap;
-  margin-top: var(--space-8);
+  max-width: 268px; /* wraps four options into a balanced 2x2 grid */
+  margin: var(--space-8) auto 0;
 }
 .option {
   display: flex;
@@ -306,6 +307,30 @@ body {
   font-size: 1.5rem;
   color: var(--ink-soft);
   margin: var(--space-6) 0 var(--space-8);
+}
+
+/* make-a-request form */
+.request {
+  margin: var(--space-6) 0 var(--space-4);
+}
+.request__response {
+  min-height: 1.5em;
+  margin: var(--space-4) 0 0;
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.request__response.is-visible {
+  opacity: 1;
+}
+.request__response.is-ok {
+  color: var(--success);
+}
+.request__response.is-thief {
+  color: var(--error);
+  font-size: 1.7rem;
+  animation: shake 0.4s ease;
 }
 
 .link-back {

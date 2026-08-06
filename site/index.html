@@ -102,6 +102,14 @@
               </svg>
               <span class="option__label">Provided items</span>
             </button>
+
+            <button class="option animate-in" style="--delay: 620ms" type="button" data-view="view-request">
+              <svg class="option__icon" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                <path d="M4.5 7.5h21a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-21a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+                <path d="M4.8 8.2 15 16l10.2-7.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="option__label">Make a request</span>
+            </button>
           </nav>
         </div>
 
@@ -131,6 +139,33 @@
             <p class="eyebrow">what's already here for you</p>
             <h2 class="section__title"><span class="serif-caps">Provided</span><span class="script">Items</span></h2>
             <p class="coming-soon">coming soon &#9826;</p>
+            <button class="link-back" type="button" data-view="view-home">&larr; back</button>
+          </div>
+        </section>
+
+        <!-- VIEW: Make a request -->
+        <section class="view section is-hidden" id="view-request" tabindex="-1" aria-label="Make a request">
+          <div class="animate-in">
+            <p class="eyebrow">ask me for something</p>
+            <h2 class="section__title"><span class="serif-caps">Make a</span><span class="script">Request</span></h2>
+
+            <form class="request" id="request-form" novalidate>
+              <label class="gate__label" for="request-input">What request would you like to make?</label>
+              <div class="gate__row">
+                <input
+                  class="gate__input"
+                  id="request-input"
+                  name="request"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="type your request…"
+                  aria-describedby="request-response"
+                />
+                <button class="btn" type="submit">Send</button>
+              </div>
+              <p class="request__response" id="request-response" role="status" aria-live="polite"></p>
+            </form>
+
             <button class="link-back" type="button" data-view="view-home">&larr; back</button>
           </div>
         </section>
