@@ -235,6 +235,81 @@ body {
   margin: 0;
 }
 
+.options {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: var(--space-8);
+}
+.option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  width: 118px;
+  min-height: 118px;
+  padding: var(--space-4) var(--space-3);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.12s ease, background 0.15s, border-color 0.15s, color 0.15s;
+}
+.option:hover {
+  background: var(--sand);
+  border-color: var(--blush-deep);
+  transform: translateY(-3px);
+}
+.option:active {
+  transform: translateY(0);
+}
+.option__icon {
+  color: var(--ink);
+}
+.option:hover .option__icon {
+  color: var(--blush-deep);
+}
+.option__label {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* ---------- section (stub) pages ---------- */
+
+.link-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  text-decoration: none;
+}
+.link-back:hover {
+  color: var(--blush-deep);
+}
+.stub-top {
+  text-align: left;
+  margin-bottom: var(--space-6);
+}
+.coming-soon {
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  color: var(--ink-soft);
+  margin: var(--space-6) 0 0;
+}
+.stub-sub {
+  color: var(--ink-soft);
+  margin: var(--space-2) 0 0;
+}
+
 /* ---------- animations ---------- */
 
 @keyframes riseIn {
