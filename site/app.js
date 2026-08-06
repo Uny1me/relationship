@@ -139,6 +139,60 @@ requestForm.addEventListener("submit", (event) => {
   }
 });
 
+// ---------- packing checklist (persisted in localStorage) ----------
+
+const PACK_STORE_KEY = "august-pack-checklist";
+const packBoxes = Array.from(document.querySelectorAll(".pack-item__box[data-pack-id]"));
+const packProgress = document.getElementById("pack-progress");
+
+function readPackState() {
+  try {
+    const raw = localStorage.getItem(PACK_STORE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function writePackState(state) {
+  try {
+    localStorage.setItem(PACK_STORE_KEY, JSON.stringify(state));
+  } catch {
+    /* storage unavailable — checklist still works for the session */
+  }
+}
+
+function updatePackProgress() {
+  if (!packProgress) return;
+  const total = packBoxes.length;
+  const packed = packBoxes.filter((box) => box.checked).length;
+  packProgress.textContent =
+    packed === total && total > 0
+      ? "all packed — you're ready \u2726"
+      : `packed ${packed} of ${total}`;
+}
+
+function initPackChecklist() {
+  if (!packBoxes.length) return;
+
+  const state = readPackState();
+  packBoxes.forEach((box) => {
+    const id = box.dataset.packId;
+    box.checked = Boolean(state[id]);
+    box.addEventListener("change", () => {
+      const next = readPackState();
+      next[id] = box.checked;
+      writePackState(next);
+      updatePackProgress();
+    });
+  });
+  updatePackProgress();
+}
+
+initPackChecklist();
+
 // if already unlocked this session, land on the destinations (no gate, no animation)
 if (isUnlocked()) {
   showView("view-home", { animate: false });

@@ -140,7 +140,159 @@
           <div class="animate-in">
             <p class="eyebrow">things to bring</p>
             <h2 class="section__title"><span class="serif-caps">Packing</span><span class="script">Checklist</span></h2>
-            <p class="coming-soon">coming soon &#9826;</p>
+            <p class="pack-progress" id="pack-progress" aria-live="polite">packed 0 of 0</p>
+
+            <div class="pack-list" id="pack-list">
+              <section class="pack-group" aria-labelledby="pack-essentials">
+                <h3 class="pack-group__title" id="pack-essentials">Essentials</h3>
+                <label class="pack-item pack-item--urgent">
+                  <input type="checkbox" class="pack-item__box" data-pack-id="national-id" />
+                  <span class="pack-item__check" aria-hidden="true">✓</span>
+                  <span class="pack-item__label">
+                    National ID
+                    <span class="pack-item__note">highly important — don't forget</span>
+                  </span>
+                </label>
+              </section>
+
+              <section class="pack-group" aria-labelledby="pack-clothes">
+                <h3 class="pack-group__title" id="pack-clothes">Clothes &amp; style</h3>
+                <label class="pack-item">
+                  <input type="checkbox" class="pack-item__box" data-pack-id="socks" />
+                  <span class="pack-item__check" aria-hidden="true">✓</span>
+                  <span class="pack-item__label">Socks</span>
+                </label>
+                <label class="pack-item">
+                  <input type="checkbox" class="pack-item__box" data-pack-id="underwears" />
+                  <span class="pack-item__check" aria-hidden="true">✓</span>
+                  <span class="pack-item__label">Underwears</span>
+                </label>
+                <label class="pack-item">
+                  <input type="checkbox" class="pack-item__box" data-pack-id="shorts" />
+                  <span class="pack-item__check" aria-hidden="true">✓</span>
+                  <span class="pack-item__label">Shorts</span>
+                </label>
+                <label class="pack-item">
+                  <input type="checkbox" class="pack-item__box" data-pack-id="date-outfit" />
+                  <span class="pack-item__check" aria-hidden="true">✓</span>
+                  <span class="pack-item__label">
+                    A date outfit
+                    <span class="pack-item__note">one or two</span>
+                  </span>
+                </label>
+                <label class="pack-item">
+                  <input type="checkbox" class="pack-item__box" data-pack-id="cream-nightwear" />
+                  <span class="pack-item__check" aria-hidden="true">✓</span>
+                  <span class="pack-item__label">My favourite cream nightwear</span>
+                </label>
+                <label class="pack-item">
+                  <input type="checkbox" class="pack-item__box" data-pack-id="wigs" />
+                  <span class="pack-item__check" aria-hidden="true">✓</span>
+                  <span class="pack-item__label">Wig(s)</span>
+                </label>
+                <label class="pack-item">
+                  <input type="checkbox" class="pack-item__box" data-pack-id="face-cap" />
+                  <span class="pack-item__check" aria-hidden="true">✓</span>
+                  <span class="pack-item__label">Face cap</span>
+                </label>
+              </section>
+
+              <section class="pack-group" aria-labelledby="pack-shoes">
+                <h3 class="pack-group__title" id="pack-shoes">Shoes</h3>
+                <label class="pack-item">
+                  <input type="checkbox" class="pack-item__box" data-pack-id="gym-shoe" />
+                  <span class="pack-item__check" aria-hidden="true">✓</span>
+                  <span class="pack-item__label">
+                    Gym shoe
+                    <span class="pack-item__note">an additional one will be provided</span>
+                  </span>
+                </label>
+                <label class="pack-item">
+                  <input type="checkbox" class="pack-item__box" data-pack-id="sandals" />
+                  <span class="pack-item__check" aria-hidden="true">✓</span>
+                  <span class="pack-item__label">
+                    Sandals / slides
+                    <span class="pack-item__note">home slides will be sourced for</span>
+                  </span>
+                </label>
+              </section>
+
+              <section class="pack-group" aria-labelledby="pack-tech">
+                <h3 class="pack-group__title" id="pack-tech">Tech</h3>
+                <label class="pack-item">
+                  <input type="checkbox" class="pack-item__box" data-pack-id="laptop" />
+                  <span class="pack-item__check" aria-hidden="true">✓</span>
+                  <span class="pack-item__label">Laptop</span>
+                </label>
+                <label class="pack-item">
+                  <input type="checkbox" class="pack-item__box" data-pack-id="laptop-charger" />
+                  <span class="pack-item__check" aria-hidden="true">✓</span>
+                  <span class="pack-item__label">Laptop charger</span>
+                </label>
+                <label class="pack-item">
+                  <input type="checkbox" class="pack-item__box" data-pack-id="phone-charger" />
+                  <span class="pack-item__check" aria-hidden="true">✓</span>
+                  <span class="pack-item__label">Phone charger</span>
+                </label>
+                <label class="pack-item">
+                  <input type="checkbox" class="pack-item__box" data-pack-id="headset" />
+                  <span class="pack-item__check" aria-hidden="true">✓</span>
+                  <span class="pack-item__label">Headset</span>
+                </label>
+                <label class="pack-item">
+                  <input type="checkbox" class="pack-item__box" data-pack-id="keyboard" />
+                  <span class="pack-item__check" aria-hidden="true">✓</span>
+                  <span class="pack-item__label">Keyboard</span>
+                </label>
+                <label class="pack-item">
+                  <input type="checkbox" class="pack-item__box" data-pack-id="mouse" />
+                  <span class="pack-item__check" aria-hidden="true">✓</span>
+                  <span class="pack-item__label">Mouse</span>
+                </label>
+                <label class="pack-item">
+                  <input type="checkbox" class="pack-item__box" data-pack-id="powerbank" />
+                  <span class="pack-item__check" aria-hidden="true">✓</span>
+                  <span class="pack-item__label">Powerbank</span>
+                </label>
+                <label class="pack-item">
+                  <input type="checkbox" class="pack-item__box" data-pack-id="airpods" />
+                  <span class="pack-item__check" aria-hidden="true">✓</span>
+                  <span class="pack-item__label">AirPods</span>
+                </label>
+              </section>
+
+              <section class="pack-group" aria-labelledby="pack-personal">
+                <h3 class="pack-group__title" id="pack-personal">Personal care</h3>
+                <label class="pack-item">
+                  <input type="checkbox" class="pack-item__box" data-pack-id="glasses" />
+                  <span class="pack-item__check" aria-hidden="true">✓</span>
+                  <span class="pack-item__label">Glasses</span>
+                </label>
+                <label class="pack-item">
+                  <input type="checkbox" class="pack-item__box" data-pack-id="glasses-case" />
+                  <span class="pack-item__check" aria-hidden="true">✓</span>
+                  <span class="pack-item__label">Glasses case</span>
+                </label>
+                <label class="pack-item">
+                  <input type="checkbox" class="pack-item__box" data-pack-id="shampoo" />
+                  <span class="pack-item__check" aria-hidden="true">✓</span>
+                  <span class="pack-item__label">
+                    Shampoo
+                    <span class="pack-item__note">spray bottle available, but you can bring yours</span>
+                  </span>
+                </label>
+              </section>
+
+              <section class="pack-group" aria-labelledby="pack-extras">
+                <h3 class="pack-group__title" id="pack-extras">Extras</h3>
+                <label class="pack-item">
+                  <input type="checkbox" class="pack-item__box" data-pack-id="books" />
+                  <span class="pack-item__check" aria-hidden="true">✓</span>
+                  <span class="pack-item__label">Books</span>
+                </label>
+              </section>
+            </div>
+
             <button class="link-back" type="button" data-view="view-home">&larr; back</button>
           </div>
         </section>
@@ -150,7 +302,21 @@
           <div class="animate-in">
             <p class="eyebrow">what's already here for you</p>
             <h2 class="section__title"><span class="serif-caps">Provided</span><span class="script">Items</span></h2>
-            <p class="coming-soon">coming soon &#9826;</p>
+            <p class="provided__hint">no need to pack these — they'll be waiting</p>
+
+            <ul class="provided-list">
+              <li>EOS body cream</li>
+              <li>Aloe vera vaseline</li>
+              <li>Sunscreen</li>
+              <li>Gym shoe</li>
+              <li>Ibuprofen</li>
+              <li>Tissue</li>
+              <li>Towel</li>
+              <li>Biscuits</li>
+              <li>Extension socket (all kinds)</li>
+              <li>Trackpad</li>
+            </ul>
+
             <button class="link-back" type="button" data-view="view-home">&larr; back</button>
           </div>
         </section>
