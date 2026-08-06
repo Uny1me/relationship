@@ -6,6 +6,22 @@
 const SECRET_KEY = "teletubby";
 const STORE_KEY = "august-unlocked";
 
+// One of these greetings is picked at random on each visit.
+const WELCOMES = [
+  { line1: "Welcome To The", line2: "Best Girlfriend Ever" },
+  { line1: "Welcome", line2: "Teletubby" },
+  { line1: "Welcome", line2: "August Visitor" },
+];
+
+const welcomeLine1 = document.getElementById("welcome-line1");
+const welcomeLine2 = document.getElementById("welcome-line2");
+const welcomePick = WELCOMES[Math.floor(Math.random() * WELCOMES.length)];
+if (welcomeLine1 && welcomeLine2) {
+  welcomeLine1.textContent = welcomePick.line1;
+  welcomeLine2.textContent = welcomePick.line2;
+  document.title = `${welcomePick.line1} ${welcomePick.line2}`;
+}
+
 const form = document.getElementById("gate-form");
 const input = document.getElementById("key-input");
 const errorEl = document.getElementById("key-error");
