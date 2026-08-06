@@ -31,11 +31,11 @@ const requestForm = document.getElementById("request-form");
 const requestInput = document.getElementById("request-input");
 const requestResponse = document.getElementById("request-response");
 
-// Spotify embed for "Our song". Replace with your track or playlist:
+// Spotify embed for "Our playlist". Replace with your track or playlist:
 //   track:    https://open.spotify.com/embed/track/<ID>
 //   playlist: https://open.spotify.com/embed/playlist/<ID>
 const SONG_EMBED =
-  "https://open.spotify.com/embed/track/4uLU6hMCjMI75M1A2tKUQC?utm_source=generator";
+  "https://open.spotify.com/embed/playlist/3QS3lXiFIgxFjLpU5fPKRs?utm_source=generator";
 const player = document.getElementById("spotify-player");
 
 // Load the player only while its view is open; reset on leave so audio
