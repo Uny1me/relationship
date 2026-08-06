@@ -1,5 +1,7 @@
 // Landing gate: the secret key is "Teletubby".
-// Wrong key -> flag it. Correct key -> remove the input and show the destinations.
+// Wrong key -> flag it. Correct key -> reveal the destinations.
+// Destinations (Menu / Checklist / Provided items) are in-page views, so switching
+// between them and going "back" is instant and flash-free (no full page navigation).
 
 const SECRET_KEY = "teletubby";
 const STORE_KEY = "august-unlocked";
@@ -7,7 +9,7 @@ const STORE_KEY = "august-unlocked";
 const form = document.getElementById("gate-form");
 const input = document.getElementById("key-input");
 const errorEl = document.getElementById("key-error");
-const success = document.getElementById("success");
+const views = Array.from(document.querySelectorAll(".view"));
 
 function isUnlocked() {
   try {
@@ -25,12 +27,30 @@ function rememberUnlocked() {
   }
 }
 
-function revealSuccess() {
-  form.classList.add("is-hidden");
-  success.classList.remove("is-hidden");
-  success.setAttribute("aria-hidden", "false");
-  success.setAttribute("tabindex", "-1");
-  success.focus({ preventScroll: true });
+// Show one view, hide the rest, and replay its rise-in animation.
+function showView(id, { animate = true } = {}) {
+  const target = document.getElementById(id);
+  if (!target) return;
+
+  views.forEach((v) => {
+    if (v !== target) v.classList.add("is-hidden");
+  });
+  target.classList.remove("is-hidden");
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (animate && !reduced) {
+    // restart animation on the animated children of this view
+    target.querySelectorAll(".animate-in").forEach((el) => {
+      el.style.animation = "none";
+      void el.offsetWidth; // reflow
+      el.style.animation = "";
+    });
+  }
+
+  // once we've taken control, drop the pre-paint hint so future views animate normally
+  document.documentElement.classList.remove("is-returning");
+
+  if (id !== "gate-form") target.focus({ preventScroll: true });
 }
 
 function flagWrongKey() {
@@ -39,7 +59,6 @@ function flagWrongKey() {
   input.setAttribute("aria-invalid", "true");
   input.select();
 
-  // restart the shake animation on repeated wrong tries
   form.classList.remove("is-wrong");
   void form.offsetWidth; // force reflow so the animation can replay
   form.classList.add("is-wrong");
@@ -50,20 +69,7 @@ function unlock() {
   errorEl.textContent = "";
   input.removeAttribute("aria-invalid");
   rememberUnlocked();
-
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (prefersReduced) {
-    revealSuccess();
-    return;
-  }
-
-  // fade the form out, then remove it and reveal the destinations
-  form.classList.add("fade-out");
-  form.addEventListener("animationend", revealSuccess, { once: true });
-  // fallback in case animationend doesn't fire
-  setTimeout(() => {
-    if (!form.classList.contains("is-hidden")) revealSuccess();
-  }, 500);
+  showView("view-home");
 }
 
 form.addEventListener("submit", (event) => {
@@ -85,7 +91,12 @@ input.addEventListener("input", () => {
   }
 });
 
-// if she already unlocked this session, skip the gate and show the destinations
+// wire up destination + back buttons (any element with data-view)
+document.querySelectorAll("[data-view]").forEach((el) => {
+  el.addEventListener("click", () => showView(el.dataset.view));
+});
+
+// if already unlocked this session, land on the destinations (no gate, no animation)
 if (isUnlocked()) {
-  revealSuccess();
+  showView("view-home", { animate: false });
 }

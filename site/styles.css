@@ -255,7 +255,11 @@ body {
   border-radius: var(--radius);
   background: var(--paper);
   color: var(--ink);
+  font: inherit;
   text-decoration: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
   transition: transform 0.12s ease, background 0.15s, border-color 0.15s, color 0.15s;
 }
 .option:hover {
@@ -281,33 +285,46 @@ body {
   text-align: center;
 }
 
-/* ---------- section (stub) pages ---------- */
+/* ---------- destination sections ---------- */
 
-.link-back {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  color: var(--ink);
-  font-family: var(--font-hand);
-  font-size: 1.3rem;
-  text-decoration: none;
+.section__title {
+  margin: var(--space-1) 0 0;
+  line-height: 0.95;
 }
-.link-back:hover {
+.section__title .serif-caps {
+  display: block;
+  font-size: clamp(1.4rem, 5vw, 2rem);
+}
+.section__title .script {
+  display: block;
+  font-size: clamp(2.6rem, 9vw, 3.6rem);
   color: var(--blush-deep);
-}
-.stub-top {
-  text-align: left;
-  margin-bottom: var(--space-6);
+  margin-top: -0.08em;
 }
 .coming-soon {
   font-family: var(--font-hand);
   font-size: 1.5rem;
   color: var(--ink-soft);
-  margin: var(--space-6) 0 0;
+  margin: var(--space-6) 0 var(--space-8);
 }
-.stub-sub {
-  color: var(--ink-soft);
-  margin: var(--space-2) 0 0;
+
+.link-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  border: none;
+  background: none;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.link-back:hover {
+  color: var(--blush-deep);
+  background: var(--sand);
 }
 
 /* ---------- animations ---------- */
@@ -346,7 +363,7 @@ body {
   display: none !important;
 }
 
-/* returning to an already-unlocked page: no intro flash, show destinations at once */
+/* returning to an already-unlocked page: skip the gate + intro, show destinations at once */
 .is-returning .animate-in {
   opacity: 1 !important;
   animation: none !important;
@@ -354,7 +371,7 @@ body {
 .is-returning #gate-form {
   display: none !important;
 }
-.is-returning #success {
+.is-returning #view-home {
   display: block !important;
 }
 

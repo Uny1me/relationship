@@ -12,8 +12,8 @@
     />
     <link rel="stylesheet" href="styles.css" />
     <script>
-      // If already unlocked this session (e.g. navigating back from a section),
-      // mark the document so we skip the intro animation and show destinations at once.
+      // If already unlocked this session, show the destinations immediately (skip the key gate)
+      // without a flash of the gate before app.js runs.
       try {
         if (sessionStorage.getItem("august-unlocked") === "1") {
           document.documentElement.classList.add("is-returning");
@@ -32,18 +32,7 @@
               <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" />
             </filter>
           </defs>
-          <rect
-            x="4"
-            y="4"
-            width="292"
-            height="292"
-            rx="16"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.4"
-            vector-effect="non-scaling-stroke"
-            filter="url(#wobble)"
-          />
+          <rect x="4" y="4" width="292" height="292" rx="16" fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke" filter="url(#wobble)" />
         </svg>
 
         <!-- little key doodle -->
@@ -61,8 +50,8 @@
           <span class="script animate-in" style="--delay: 420ms">August</span>
         </h1>
 
-        <!-- key gate -->
-        <form class="gate animate-in" style="--delay: 640ms" id="gate-form" novalidate>
+        <!-- VIEW: key gate -->
+        <form class="gate view animate-in" style="--delay: 640ms" id="gate-form" novalidate>
           <label class="gate__label" for="key-input">What is the key to enter?</label>
           <div class="gate__row">
             <input
@@ -81,30 +70,30 @@
           <p class="gate__error" id="key-error" role="alert" aria-live="assertive"></p>
         </form>
 
-        <!-- revealed on the correct key -->
-        <div class="success is-hidden" id="success" aria-hidden="true">
+        <!-- VIEW: destinations (home) -->
+        <div class="view is-hidden" id="view-home" tabindex="-1" aria-label="Destinations">
           <p class="success__q animate-in" style="--delay: 0ms">Where would you like to go?</p>
           <p class="success__hint animate-in" style="--delay: 120ms">pick where you'd like to enter</p>
 
           <nav class="options" aria-label="Choose a destination">
-            <a class="option animate-in" style="--delay: 260ms" href="menu.html">
+            <button class="option animate-in" style="--delay: 260ms" type="button" data-view="view-menu">
               <svg class="option__icon" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
                 <path d="M8 4v22M8 4c-1.5 0-2.5 1.2-2.5 3.2S6.5 11 8 11m0 0c1.5 0 2.5-1.2 2.5-3.2S9.5 4 8 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
                 <path d="M21 4c-2 0-3.5 2.4-3.5 6 0 2.8 1.3 4.4 3.5 4.4S24.5 12.8 24.5 10c0-3.6-1.5-6-3.5-6zM21 14.4V26" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
               <span class="option__label">Menu</span>
-            </a>
+            </button>
 
-            <a class="option animate-in" style="--delay: 380ms" href="checklist.html">
+            <button class="option animate-in" style="--delay: 380ms" type="button" data-view="view-checklist">
               <svg class="option__icon" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
                 <rect x="6.5" y="4.5" width="17" height="21" rx="2.5" stroke="currentColor" stroke-width="1.4" />
                 <path d="M10 11l2 2 3.5-3.5M10 18l2 2 3.5-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
                 <path d="M18.5 11.5H21M18.5 18.5H21" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
               </svg>
               <span class="option__label">Checklist</span>
-            </a>
+            </button>
 
-            <a class="option animate-in" style="--delay: 500ms" href="provided-items.html">
+            <button class="option animate-in" style="--delay: 500ms" type="button" data-view="view-provided">
               <svg class="option__icon" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
                 <path d="M5 11.5h20V25a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
                 <rect x="4" y="8" width="22" height="4.5" rx="1" stroke="currentColor" stroke-width="1.4" />
@@ -112,9 +101,39 @@
                 <path d="M15 8s-1-4-4-4-2.8 4 4 4zm0 0s1-4 4-4 2.8 4-4 4z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
               </svg>
               <span class="option__label">Provided items</span>
-            </a>
+            </button>
           </nav>
         </div>
+
+        <!-- VIEW: Menu -->
+        <section class="view section is-hidden" id="view-menu" tabindex="-1" aria-label="Menu">
+          <div class="animate-in">
+            <p class="eyebrow">what we'll eat &amp; drink</p>
+            <h2 class="section__title"><span class="serif-caps">The</span><span class="script">Menu</span></h2>
+            <p class="coming-soon">coming soon &#9826;</p>
+            <button class="link-back" type="button" data-view="view-home">&larr; back</button>
+          </div>
+        </section>
+
+        <!-- VIEW: Checklist -->
+        <section class="view section is-hidden" id="view-checklist" tabindex="-1" aria-label="Checklist">
+          <div class="animate-in">
+            <p class="eyebrow">things to bring</p>
+            <h2 class="section__title"><span class="serif-caps">Packing</span><span class="script">Checklist</span></h2>
+            <p class="coming-soon">coming soon &#9826;</p>
+            <button class="link-back" type="button" data-view="view-home">&larr; back</button>
+          </div>
+        </section>
+
+        <!-- VIEW: Provided items -->
+        <section class="view section is-hidden" id="view-provided" tabindex="-1" aria-label="Provided items">
+          <div class="animate-in">
+            <p class="eyebrow">what's already here for you</p>
+            <h2 class="section__title"><span class="serif-caps">Provided</span><span class="script">Items</span></h2>
+            <p class="coming-soon">coming soon &#9826;</p>
+            <button class="link-back" type="button" data-view="view-home">&larr; back</button>
+          </div>
+        </section>
       </section>
     </main>
 
