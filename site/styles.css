@@ -111,17 +111,18 @@ body {
 
 .hero-title {
   margin: 0 0 var(--space-6);
-  line-height: 0.92;
+  line-height: 0.95;
 }
 .hero-title .serif-caps {
   display: block;
-  font-size: clamp(2rem, 7vw, 3rem);
+  font-size: clamp(1.35rem, 4.8vw, 2.1rem);
 }
 .hero-title .script {
   display: block;
-  font-size: clamp(3.4rem, 14vw, 5.6rem);
+  font-size: clamp(2.4rem, 9vw, 3.8rem);
   color: var(--blush-deep);
-  margin-top: -0.08em;
+  margin-top: -0.04em;
+  line-height: 1.05;
 }
 
 .hero-doodle {
