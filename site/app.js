@@ -1,0 +1,129 @@
+// Landing gate: the secret key is "Teletubby".
+// Wrong key -> flag it. Correct key -> reveal the destinations.
+// Destinations (Menu / Checklist / Provided items) are in-page views, so switching
+// between them and going "back" is instant and flash-free (no full page navigation).
+
+const SECRET_KEY = "teletubby";
+const STORE_KEY = "august-unlocked";
+
+const form = document.getElementById("gate-form");
+const input = document.getElementById("key-input");
+const errorEl = document.getElementById("key-error");
+const views = Array.from(document.querySelectorAll(".view"));
+
+function isUnlocked() {
+  try {
+    return sessionStorage.getItem(STORE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function rememberUnlocked() {
+  try {
+    sessionStorage.setItem(STORE_KEY, "1");
+  } catch {
+    /* storage unavailable (e.g. private mode) — fine, just no persistence */
+  }
+}
+
+const requestForm = document.getElementById("request-form");
+const requestInput = document.getElementById("request-input");
+const requestResponse = document.getElementById("request-response");
+
+function resetRequest() {
+  requestForm.reset();
+  requestResponse.textContent = "";
+  requestResponse.className = "request__response";
+}
+
+// Show one view, hide the rest, and replay its rise-in animation.
+function showView(id, { animate = true } = {}) {
+  const target = document.getElementById(id);
+  if (!target) return;
+
+  if (id === "view-request") resetRequest();
+
+  views.forEach((v) => {
+    if (v !== target) v.classList.add("is-hidden");
+  });
+  target.classList.remove("is-hidden");
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (animate && !reduced) {
+    // restart animation on the animated children of this view
+    target.querySelectorAll(".animate-in").forEach((el) => {
+      el.style.animation = "none";
+      void el.offsetWidth; // reflow
+      el.style.animation = "";
+    });
+  }
+
+  // once we've taken control, drop the pre-paint hint so future views animate normally
+  document.documentElement.classList.remove("is-returning");
+
+  if (id !== "gate-form") target.focus({ preventScroll: true });
+}
+
+function flagWrongKey() {
+  errorEl.textContent = "that's not the key — try again \u2726";
+  errorEl.classList.add("is-visible");
+  input.setAttribute("aria-invalid", "true");
+  input.select();
+
+  form.classList.remove("is-wrong");
+  void form.offsetWidth; // force reflow so the animation can replay
+  form.classList.add("is-wrong");
+}
+
+function unlock() {
+  errorEl.classList.remove("is-visible");
+  errorEl.textContent = "";
+  input.removeAttribute("aria-invalid");
+  rememberUnlocked();
+  showView("view-home");
+}
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const value = input.value.trim().toLowerCase();
+  if (value === SECRET_KEY) {
+    unlock();
+  } else {
+    flagWrongKey();
+  }
+});
+
+// clear the flag as soon as she starts editing again
+input.addEventListener("input", () => {
+  if (form.classList.contains("is-wrong")) {
+    form.classList.remove("is-wrong");
+    errorEl.classList.remove("is-visible");
+    input.removeAttribute("aria-invalid");
+  }
+});
+
+// wire up destination + back buttons (any element with data-view)
+document.querySelectorAll("[data-view]").forEach((el) => {
+  el.addEventListener("click", () => showView(el.dataset.view));
+});
+
+// "Make a request" form: "car" -> you're a thief; anything else -> acknowledged.
+requestForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const request = requestInput.value.trim();
+  if (!request) return;
+
+  if (request.toLowerCase() === "car") {
+    requestResponse.textContent = "you're a thief";
+    requestResponse.className = "request__response is-visible is-thief";
+  } else {
+    requestResponse.textContent = "request received — I'll see what I can do \u2726";
+    requestResponse.className = "request__response is-visible is-ok";
+  }
+});
+
+// if already unlocked this session, land on the destinations (no gate, no animation)
+if (isUnlocked()) {
+  showView("view-home", { animate: false });
+}
