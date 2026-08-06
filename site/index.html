@@ -111,6 +111,18 @@
               <span class="option__label">Make a request</span>
             </button>
           </nav>
+
+          <button class="music-tile animate-in" style="--delay: 640ms" type="button" data-view="view-song">
+            <svg class="music-tile__icon" width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+              <path d="M10 19.5V7l10-2v10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <ellipse cx="7.5" cy="19.5" rx="2.5" ry="2" stroke="currentColor" stroke-width="1.5" />
+              <ellipse cx="17.5" cy="17.5" rx="2.5" ry="2" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+            <span class="music-tile__text">
+              <span class="music-tile__title">Our playlist</span>
+              <span class="music-tile__hint">press play &#9834;</span>
+            </span>
+          </button>
         </div>
 
         <!-- VIEW: Menu -->
@@ -165,6 +177,35 @@
               </div>
               <p class="request__response" id="request-response" role="status" aria-live="polite"></p>
             </form>
+
+            <button class="link-back" type="button" data-view="view-home">&larr; back</button>
+          </div>
+        </section>
+
+        <!-- VIEW: Our playlist -->
+        <section class="view section is-hidden" id="view-song" tabindex="-1" aria-label="Our playlist">
+          <div class="animate-in">
+            <p class="eyebrow">press play &#9834;</p>
+            <h2 class="section__title"><span class="serif-caps">Our</span><span class="script">Playlist</span></h2>
+
+            <div class="player">
+              <!-- Spotify official embed. Swap the src for your track or playlist:
+                   track:    https://open.spotify.com/embed/track/<ID>
+                   playlist: https://open.spotify.com/embed/playlist/<ID>
+                   The src is set by app.js when this view opens (and cleared on leave). -->
+              <iframe
+                id="spotify-player"
+                title="Spotify player"
+                style="border-radius: 12px"
+                src="about:blank"
+                width="100%"
+                height="352"
+                frameborder="0"
+                loading="lazy"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              ></iframe>
+            </div>
+            <p class="player__note">plays in full when you're signed in to Spotify &#9834;</p>
 
             <button class="link-back" type="button" data-view="view-home">&larr; back</button>
           </div>
