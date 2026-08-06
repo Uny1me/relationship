@@ -346,6 +346,18 @@ body {
   display: none !important;
 }
 
+/* returning to an already-unlocked page: no intro flash, show destinations at once */
+.is-returning .animate-in {
+  opacity: 1 !important;
+  animation: none !important;
+}
+.is-returning #gate-form {
+  display: none !important;
+}
+.is-returning #success {
+  display: block !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-in {
     opacity: 1;
